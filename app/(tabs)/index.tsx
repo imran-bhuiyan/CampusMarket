@@ -81,17 +81,7 @@ export default function HomeScreen() {
     return count;
   }, [filters]);
 
-  // Fetch products when screen is focused or filters change.
-  // We use useFocusEffect instead of useEffect to ensure data is fresh when
-  // returning to the tab (e.g. after admin approval), while also handling
-  // initial load and filter changes.
-  useFocusEffect(
-    useCallback(() => {
-      fetchProducts();
-    }, [debouncedSearch, filters])
-  );
-
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -128,13 +118,23 @@ export default function HomeScreen() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [debouncedSearch, filters]);
+
+  // Fetch products when screen is focused or filters change.
+  // We use useFocusEffect instead of useEffect to ensure data is fresh when
+  // returning to the tab (e.g. after admin approval), while also handling
+  // initial load and filter changes.
+  useFocusEffect(
+    useCallback(() => {
+      fetchProducts();
+    }, [fetchProducts])
+  );
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
     await fetchProducts();
     setRefreshing(false);
-  }, [debouncedSearch, filters]);
+  }, [fetchProducts]);
 
   const handleApplyFilters = (newFilters: FilterValues) => {
     setFilters(newFilters);

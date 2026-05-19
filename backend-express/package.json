@@ -17,7 +17,16 @@
     "multer": "^2.0.2",
     "mysql2": "^3.15.3"
   },
-  "keywords": ["campus", "marketplace", "express", "api"],
+  "keywords": [
+    "campus",
+    "marketplace",
+    "express",
+    "api"
+  ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "globals": "^17.6.0"
+  }
 }

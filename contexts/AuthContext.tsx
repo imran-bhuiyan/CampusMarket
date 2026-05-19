@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Redirect to home if authenticated but on auth screen
       router.replace('/(tabs)');
     }
-  }, [state.isAuthenticated, state.isLoading, segments]);
+  }, [state.isAuthenticated, state.isLoading, segments, router]);
 
   // Load stored authentication on app startup
   const loadStoredAuth = async () => {
