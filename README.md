@@ -1,50 +1,80 @@
-# Welcome to your Expo app 👋
+# CampusMarket
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**CampusMarket** is a peer-to-peer marketplace mobile application designed for university students to buy and sell items within their campus community.
 
-## Get started
+This project implements a vertical slice featuring authentication and a home feed, demonstrating the complete architecture from frontend to the database.
 
-1. Install dependencies
+## Tech Stack
 
-   ```bash
-   npm install
-   ```
+*   **Frontend:** React Native (Expo), Expo Router, React Native Paper, Lucide React Native
+*   **Backend:** Express.js (Node.js)
+*   **Database:** MySQL (mysql2/promise for raw queries)
+*   **Authentication:** JWT + bcrypt
 
-2. Start the app
+## Project Structure
 
-   ```bash
-   npx expo start
-   ```
+*   `app/` - Expo Router pages (Frontend)
+    *   `(auth)/` - Login & Registration screens
+    *   `(tabs)/` - Main application tabs (Home, Admin, Sell, Profile)
+*   `backend-express/` - Express.js backend API
+    *   `controllers/` - Request handlers for endpoints
+    *   `routes/` - API route definitions
+    *   `middleware/` - Authentication and file upload middlewares
+    *   `config/` - Database connection and init scripts
+*   `services/` - Frontend API services for communicating with the backend
+*   `contexts/` - React Contexts for global state (e.g., AuthContext)
+*   `components/` - Reusable React Native UI components
 
-In the output, you'll find options to open the app in a
+## Running the Project Locally
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Prerequisites
+*   Node.js 18+
+*   MySQL (e.g., via XAMPP or Docker)
+*   Expo Go app (for physical device) or Android Studio / Xcode (for emulators)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Backend Setup
 
-## Get a fresh project
+1.  Navigate to the Express backend directory:
+    ```bash
+    cd backend-express
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Set up your environment variables by creating a `.env` file (see `.env.example` if available), or use the default local configuration.
+4.  Ensure MySQL is running on your machine.
+5.  Start the Express server:
+    ```bash
+    npm run dev &
+    ```
+    *Note: The server will automatically attempt to initialize the database schema (`campus_market`) and tables upon startup.*
 
-When you're ready, run:
+### Frontend Setup
+
+1.  From the project root, install dependencies:
+    ```bash
+    npm install
+    ```
+2.  Start the Expo development server:
+    ```bash
+    npx expo start
+    ```
+3.  Press `a` to open in Android emulator, `i` for iOS simulator, or `w` for web. You can also scan the QR code with the Expo Go app.
+
+### Seeding Demo Data
+
+To populate the database with initial users and products:
 
 ```bash
-npm run reset-project
+cd backend-express
+node seed.js
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**Demo Account:**
+*   Email: `demo@campus.edu`
+*   Password: `password123`
 
-## Learn more
+## Documentation
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+For a more comprehensive breakdown of the design decisions, component usage, and API contracts, please refer to the detailed [DOCUMENTATION.md](./DOCUMENTATION.md) included in this repository.
