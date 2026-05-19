@@ -119,7 +119,7 @@ export default function LoginScreen() {
           {/* Register Link */}
           <View style={styles.footer}>
             <Text variant="bodyMedium" style={{ color: theme.colors.outline }}>
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
             </Text>
             <Link href="/(auth)/register" asChild>
               <Text variant="bodyMedium" style={{ color: theme.colors.primary, fontWeight: 'bold' }}>
